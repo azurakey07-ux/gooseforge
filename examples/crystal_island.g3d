@@ -1,0 +1,23 @@
+# GooseForge Dual-Engine .g3d Script: Organic SDF Island + Analytic Crystal Cluster
+# Menggabungkan Smooth-Boolean SDF Surface Nets + Hard-Surface Analytic Blades dalam 1 file!
+# Jalankan: ./gooseforge script examples/crystal_island.g3d --engine blender --name crystal_island
+
+sdf_res 24
+
+# Smooth organic floating rock base (SDF Smooth Union)
+color 116 122 134
+sdf_sphere 0 0.38 0  0.56 union 0.16
+sdf_sphere -0.32 0.44 0.15  0.34 union 0.18
+sdf_sphere 0.34 0.42 -0.10  0.32 union 0.18
+sdf_capsule 0 0.08 0  0.26 0.36 union 0.14
+
+# Moss cap smoothly blended on top
+color 72 178 96
+sdf_box 0 0.68 0  1.05 0.18 0.92 union 0.16
+
+# Analytic sharp crystal shards emerging from the organic rock
+color 78 214 255
+blade 0 0.65 0  0.30 1.15 0.30 0.35
+color 165 242 255
+blade 0.24 0.62 0.14  0.18 0.72 0.18 0.22  14 30 -24
+radial_last 4

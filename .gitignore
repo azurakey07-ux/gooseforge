@@ -1,0 +1,14 @@
+# Compiled binaries & generated outputs
+gooseforge
+gooseforge.exe
+gooseforge_test
+gooseforge_test.exe
+gooseforge.gbrain
+output/
+*.o
+*.obj
+*.pdb
+.goose/
+__pycache__/
+*.pyc
+/*.c

@@ -1,0 +1,89 @@
+# Contoh Batch Pack GooseForge (100% Own-AI Pure Goose, 0 API Key, 0 Python)
+# Jalankan: ./gooseforge batch examples/batch_pack.yaml
+output_dir: output/demo_pack
+
+jobs:
+  # --- Game 2D Assets ---
+  - name: health_potion
+    type: 2d
+    prompt: "ramuan darah merah ruby botol kaca"
+    preset: sprite
+    size: 256
+
+  - name: knight_pixel
+    type: 2d
+    prompt: "ksatria biru retro 16bit pixel art"
+    preset: pixel_art
+    size: 256
+    spritesheet: true
+
+  - name: dungeon_cobble_pbr
+    type: 2d
+    prompt: "tekstur lantai batu dungeon mossy cobblestone pbr"
+    preset: texture
+    size: 256
+
+  - name: world_tileset
+    type: 2d
+    prompt: "tileset rumput hijau batu dungeon"
+    preset: tileset
+    size: 256
+
+  # --- UI & Design Assets ---
+  - name: settings_gear
+    type: 2d
+    prompt: "ikon pengaturan gear minimalis biru svg"
+    preset: ui_icon
+    svg: true
+    size: 256
+
+  - name: dragon_badge
+    type: 2d
+    prompt: "lencana perisai emas naga rank badge"
+    preset: badge
+    size: 256
+
+  - name: isometric_server
+    type: 3d
+    prompt: "isometric 3d pastel cloud server cube ui"
+    preset: isometric_3d
+    engine: unity
+    lods: true
+    pbr: true
+
+  # --- Game 3D Assets (Unity, Unreal Engine & Blender Profiles) ---
+  - name: fire_sword_unity
+    type: 3d
+    prompt: "pedang kristal api emas senjata low poly"
+    engine: unity
+    lods: true
+    pbr: true
+
+  - name: stone_tower_unreal
+    type: 3d
+    prompt: "menara batu kastil abad pertengahan"
+    engine: unreal
+    lods: true
+    pbr: true
+
+  - name: pine_tree_blender
+    type: 3d
+    prompt: "pohon pinus hijau alam hutan lowpoly"
+    engine: blender
+    lods: true
+    pbr: true
+
+  - name: organic_slime_sdf
+    type: 3d
+    prompt: "monster slime hijau organik lucu smooth sdf"
+    engine: unity
+    lods: true
+    pbr: true
+
+  - name: custom_island_script
+    type: script
+    input: examples/crystal_island.g3d
+    prompt: "kristal batu pulau organik"
+    engine: blender
+    lods: true
+    pbr: true

@@ -1,0 +1,25 @@
+# GooseForge .g3d Script: Medieval Stone Watchtower (Unreal / Unity / Blender ready)
+# Jalankan: ./gooseforge script examples/tower.g3d --engine unreal --name watchtower
+
+# Plinth foundation
+color 102 108 118
+cylinder 0 0.0 0  0.78 0.66 0.35 12
+
+# Main masonry shaft
+color 144 150 160
+cylinder 0 0.33 0  0.62 0.56 1.65 12
+cylinder 0 1.94 0  0.68 0.70 0.26 12
+
+# Radial battlements (6 stone merlons)
+box 0.62 2.28 0  0.18 0.24 0.24
+radial_last 6
+
+# Slate conical roof
+color 68 88 128
+cone 0 2.18 0  0.72 0.85 12
+
+# Glowing lantern window & oak gate
+color 255 198 84
+box 0 1.38 0.58  0.20 0.34 0.08
+color 132 82 48
+bevel_box 0 0.36 0.66  0.28 0.48 0.12 0.02
