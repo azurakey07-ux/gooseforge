@@ -4,6 +4,7 @@
 #   powershell -ExecutionPolicy Bypass -File .\build_and_run_windows.ps1
 
 $ErrorActionPreference = "Stop"
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $GooseVer = "v2026.6"
 $BinDir = Join-Path $PSScriptRoot ".goose_bin"
 $GooseExe = Get-Command goose -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source
