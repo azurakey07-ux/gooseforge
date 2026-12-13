@@ -7,10 +7,7 @@ import std;
 import math;
 import os;
 import binary;
-import ffi;
-
-extern fn stbi_decode_rgba(src: const u8[:], out_w: i32&, out_h: i32&) -> u64 = "gf_stbi_decode_rgba";
-extern fn stbi_free(ptr: u64) = "gf_stbi_free";
+import src.img_decode;
 
 // Single resizable array per struct (idiomatic Goose).
 struct Image {
@@ -297,16 +294,8 @@ fn load_image(path: const u8[:]) -> Image, bool {
     if !read_file(path, file_bytes) {
         return Image { w: 0, h: 0, pixels: [] }, false;
     }
-    var w: i32 = 0;
-    var h: i32 = 0;
-    let ptr = stbi_decode_rgba(file_bytes, w, h);
-    if ptr == 0 || w <= 0 || h <= 0 {
-        return Image { w: 0, h: 0, pixels: [] }, false;
-    }
-    var img = Image { w: w, h: h, pixels: [] };
-    let n = (w as i64) * (h as i64) * 4;
-    let ok = ffi::bytes(ptr, n, img.pixels);
-    stbi_free(ptr);
+    var img = Image { w: 0, h: 0, pixels: [] };
+    let ok = img_decode::decode_any(file_bytes[..], img.w, img.h, img.pixels);
     return img, ok;
 }
 

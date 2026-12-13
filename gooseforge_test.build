@@ -1,6 +1,0 @@
-// GooseForge native build sidecar for `goose build gooseforge.goose`
-c_sources = ["csrc/img_helper.c"];
-c_include = ["csrc"];
-c_libs_linux = ["m"];
-c_libs_macos = ["m"];
-output = "gooseforge_test";
